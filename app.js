@@ -17,52 +17,52 @@ document.addEventListener("DOMContentLoaded", () => {
         "Hyper Text Marketing Language",
         "Hyper Tool Multi Language",
       ],
-      answer: 1,
+      answer: "Hyper Text Markup Language",
     },
     {
       question: "Which language is used for styling web pages?",
       choices: ["HTML", "JScript", "CSS", "XML"],
-      answer: 2,
+      answer: "CSS",
     },
     {
       question: "Which is not a JavaScript framework/library?",
       choices: ["React", "Angular", "Django", "Vue"],
-      answer: 2,
+      answer: "Django",
     },
     {
       question: "Inside which HTML element do we put JavaScript?",
       choices: ["<js>", "<script>", "<javascript>", "<code>"],
-      answer: 1,
+      answer: "script",
     },
     {
       question: "Which company developed React?",
       choices: ["Google", "Microsoft", "Meta (Facebook)", "Amazon"],
-      answer: 2,
+      answer: "Meta (Facebook)",
     },
     {
       question: "Which symbol is used for comments in JavaScript?",
       choices: ["<!-- -->", "//", "**", "##"],
-      answer: 1,
+      answer: "<!-- -->",
     },
     {
       question: "Which method is used to print in console?",
       choices: ["print()", "console.log()", "log.console()", "echo()"],
-      answer: 1,
+      answer: "console.log()",
     },
     {
       question: "Which keyword is used to declare a variable in JavaScript?",
       choices: ["var", "int", "string", "float"],
-      answer: 0,
+      answer: "var",
     },
     {
       question: "Which HTML tag is used to create a link?",
       choices: ["<link>", "<a>", "<href>", "<url>"],
-      answer: 1,
+      answer: "a",
     },
     {
       question: "Which CSS property is used to change text color?",
       choices: ["font-color", "text-color", "color", "background-color"],
-      answer: 2,
+      answer: "color",
     },
   ];
 
@@ -70,6 +70,13 @@ document.addEventListener("DOMContentLoaded", () => {
   let score = 0;
 
   startBtn.addEventListener('click', startQuiz)
+
+  restartBtn.addEventListener('click', () => {
+    currentQuestionIndex = 0
+    score = 0
+    resultContainer.classList.add('hidden')
+    startQuiz()
+  })
 
   nextBtn.addEventListener('click', () => {
     currentQuestionIndex++
@@ -112,6 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function showResult(){
     questionContainer.classList.add('hidden')
-    
+    resultContainer.classList.remove('hidden')
+    scoreDisplay.textContent = `${score} out of ${questions.length}`
   }
 });
