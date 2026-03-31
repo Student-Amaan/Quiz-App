@@ -71,6 +71,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   startBtn.addEventListener('click', startQuiz)
 
+  nextBtn.addEventListener('click', () => {
+    currentQuestionIndex++
+    if(currentQuestionIndex < questions.length){
+        showQuestion()
+    }else{
+        showResult()
+    }
+  })
+
   function startQuiz(){
     startBtn.classList.add('hidden')
     resultContainer.classList.add('hidden')
@@ -81,5 +90,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function showQuestion(){
     nextBtn.classList.add('hidden')
+    questionText.textContent = questions[currentQuestionIndex].question
+    choicesList.innerHTML = ""
+    questions[currentQuestionIndex].choices.forEach(choice => {
+        const li = document.createElement("li")
+        li.textContent = choice;
+        li.addEventListener('click', () => selectAnswer(choice))
+        choicesList.appendChild(li)
+    })
+  }
+
+  function selectAnswer(choice){
+    const correctAnswer = questions[currentQuestionIndex].answer
+    if(choice === correctAnswer){
+        score++
+    }
+    nextBtn.classList.remove('hidden')
+  }
+
+
+
+  function showResult(){
+    questionContainer.classList.add('hidden')
+    
   }
 });
