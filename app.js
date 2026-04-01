@@ -122,4 +122,14 @@ document.addEventListener("DOMContentLoaded", () => {
     resultContainer.classList.remove('hidden')
     scoreDisplay.textContent = `${score} out of ${questions.length}`
   }
+
+  function printEvenOdd(){
+    let num = 23
+    if (num % 2 == 0) {
+        console.log('the number is even')
+    }else{
+        console.log('thenumber is odd')
+    }
+
+  }
 });
